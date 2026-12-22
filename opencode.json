@@ -19,7 +19,7 @@
         "ide-assistant",
         "--project-from-cwd"
       ],
-      "enabled": true
+      "enabled": false
     },
     "semble": {
       "type": "local",
@@ -29,7 +29,7 @@
         "semble[mcp]==0.5.5",
         "semble"
       ],
-      "enabled": true
+      "enabled": false
     }
   }
 }
