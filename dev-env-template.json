@@ -1,13 +1,16 @@
 {
   "template": {
     "name": "python-dev-environment-template",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "include": [
       "AGENTS.md",
       "opencode.json",
       ".opencode",
       "openspec",
-      ".gitignore"
+      ".gitignore",
+      ".pre-commit-config.yaml",
+      ".gitleaks.toml",
+      ".semgrep.yml"
     ],
     "exclude": [
       "/AGENTS.md",

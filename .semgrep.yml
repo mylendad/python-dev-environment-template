@@ -1,0 +1,28 @@
+# Local semgrep ruleset used by the pre-commit hook (offline, deterministic).
+# Extend with project-specific rules as needed.
+rules:
+  - id: python-dangerous-eval
+    languages: [python]
+    severity: ERROR
+    message: Avoid eval()/exec(); they execute arbitrary code.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+
+  - id: python-subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: subprocess with shell=True can enable command injection.
+    pattern: subprocess.$FUNC(..., shell=True, ...)
+
+  - id: python-pickle-loads
+    languages: [python]
+    severity: ERROR
+    message: pickle.loads on untrusted data can execute code.
+    pattern: pickle.loads(...)
+
+  - id: python-yaml-unsafe-load
+    languages: [python]
+    severity: ERROR
+    message: yaml.load without an explicit safe Loader can execute code.
+    pattern: yaml.load(...)

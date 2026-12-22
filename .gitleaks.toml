@@ -1,0 +1,5 @@
+# Gitleaks configuration: default ruleset, explicit so the hook is deterministic.
+title = "gitleaks"
+
+[extend]
+useDefault = true

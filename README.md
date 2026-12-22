@@ -9,6 +9,7 @@ A small, reusable OpenCode baseline for Python repositories.
 - `.opencode/skills/code-modification/` — safe implementation workflow.
 - `.opencode/skills/code-verification/` — tests, static checks, runtime checks, and Git review.
 - `opencode.json` — Pyright LSP, Serena, and Semble MCP configuration.
+- `.pre-commit-config.yaml`, `.gitleaks.toml`, `.semgrep.yml` — security Git hooks (gitleaks + semgrep) installed by `dev-env init`.
 
 No framework, package manager, architecture, CI system, or application entry point is assumed.
 
@@ -83,6 +84,16 @@ Then open the project in OpenCode and verify that:
 - the three skills are discoverable.
 
 If a tool is not installed or does not connect, fix that environment first; do not treat the presence of a JSON entry as proof that the service works.
+
+## Security hooks
+
+`dev-env init` copies `.pre-commit-config.yaml`, `.gitleaks.toml`, and `.semgrep.yml` and then runs `pre-commit install --install-hooks`, so every commit is checked for hardcoded secrets (gitleaks) and dangerous Python patterns (semgrep). Both hooks scan staged files only and run inside pre-commit's isolated environments — they do not depend on shell `PATH` or Mise activation, so commits from GUI clients work too.
+
+- The first `dev-env init` downloads hook environments (a Go toolchain for gitleaks and the semgrep wheel) and needs network access; later projects reuse the shared pre-commit cache.
+- A failing hook blocks the commit. Skip a single commit with `SKIP=gitleaks,semgrep git commit ...`.
+- Run against the whole repository manually: `pre-commit run --all-files`.
+- Hook versions are pinned in `.pre-commit-config.yaml`; update them deliberately (for example with `pre-commit autoupdate`) and re-run `dev-env init`.
+- `pre-commit` itself is declared as `pypi:pre-commit` in the generated `mise.toml`; `dev-env doctor` reports it when missing.
 
 ## Adapt per project
 
